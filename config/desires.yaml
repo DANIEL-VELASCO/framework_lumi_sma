@@ -1,0 +1,20 @@
+desires:
+  - id: D1
+    name: minimizar_riesgo_crediticio
+    description: El agente desea que el riesgo global de la cartera sea bajo
+    formula: "NOT(riesgo IS alto OR riesgo IS muy_alto)"
+    weight: 0.5
+
+  - id: D2
+    name: maximizar_aprobaciones_validas
+    description: Aprobar clientes con buen perfil para generar rentabilidad
+    formula: "ingreso_mensual IS medio OR ingreso_mensual IS alto AND historial_crediticio IS bueno"
+    weight: 0.35
+
+  - id: D3
+    name: cumplir_regulaciones
+    description: Asegurar documentacion completa antes de aprobar
+    formula: "documentacion IS completa"
+    weight: 0.15
+
+utility_threshold: 0.55

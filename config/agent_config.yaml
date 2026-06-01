@@ -1,0 +1,18 @@
+llm:
+  provider: groq
+  model: llama-3.1-8b-instant
+  max_tokens: 1024
+  temperature: 0.2
+
+orchestrator:
+  max_replanning_attempts: 3
+  belief_update_threshold: 0.05
+
+auditor:
+  min_plan_steps: 2
+  max_plan_steps: 8
+  required_fields: [intention, steps, rationale, expected_outcome]
+
+crafter_auditor:
+  max_fbt_depth: 5
+  min_leaf_nodes: 2

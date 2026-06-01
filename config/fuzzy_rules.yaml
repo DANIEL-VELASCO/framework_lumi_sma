@@ -1,0 +1,175 @@
+membership_functions:
+  ingreso_mensual:
+    bajo:    [0,    0,    1500, 3000]
+    medio:   [1500, 3000, 5000, 7000]
+    alto:    [5000, 7000, 99999, 99999]
+
+  historial_crediticio:
+    malo:    [0.0, 0.0,  0.35, 0.55]
+    regular: [0.35, 0.55, 0.72, 0.85]
+    bueno:   [0.72, 0.85, 1.0,  1.0]
+
+  ratio_deuda_ingreso:
+    bajo:    [0.0, 0.0,  0.25, 0.40]
+    moderado: [0.25, 0.40, 0.58, 0.70]
+    alto:    [0.58, 0.70, 1.0,  1.0]
+
+  anos_empleo:
+    inestable: [0,  0,  1,  2]
+    estable:   [1,  2,  5,  8]
+    solido:    [5,  8,  99, 99]
+
+  monto_solicitado:
+    pequeno: [0,     0,     5000,  12000]
+    medio:   [5000,  12000, 30000, 45000]
+    grande:  [30000, 45000, 999999, 999999]
+
+rules:
+  - id: R1
+    if:
+      ingreso_mensual: alto
+      historial_crediticio: bueno
+      ratio_deuda_ingreso: bajo
+    then:
+      riesgo: muy_bajo
+      recomendacion: aprobar
+
+  - id: R2
+    if:
+      ingreso_mensual: medio
+      historial_crediticio: bueno
+      ratio_deuda_ingreso: bajo
+    then:
+      riesgo: bajo
+      recomendacion: aprobar
+
+  - id: R3
+    if:
+      ingreso_mensual: medio
+      historial_crediticio: bueno
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: bajo_moderado
+      recomendacion: aprobar_condicional
+
+  - id: R4
+    if:
+      ingreso_mensual: medio
+      historial_crediticio: regular
+      ratio_deuda_ingreso: bajo
+    then:
+      riesgo: moderado
+      recomendacion: solicitar_documentos
+
+  - id: R5
+    if:
+      ingreso_mensual: medio
+      historial_crediticio: regular
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: moderado
+      recomendacion: solicitar_documentos
+
+  - id: R6
+    if:
+      ingreso_mensual: alto
+      historial_crediticio: regular
+      anos_empleo: solido
+    then:
+      riesgo: bajo
+      recomendacion: aprobar_condicional
+
+  - id: R7
+    if:
+      ingreso_mensual: alto
+      historial_crediticio: regular
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: moderado
+      recomendacion: aprobar_condicional
+
+  - id: R8
+    if:
+      ingreso_mensual: bajo
+      historial_crediticio: regular
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: alto
+      recomendacion: rechazar
+
+  - id: R9
+    if:
+      ingreso_mensual: bajo
+      historial_crediticio: regular
+      ratio_deuda_ingreso: alto
+    then:
+      riesgo: muy_alto
+      recomendacion: rechazar
+
+  - id: R10
+    if:
+      historial_crediticio: malo
+      ratio_deuda_ingreso: alto
+    then:
+      riesgo: muy_alto
+      recomendacion: rechazar
+
+  - id: R11
+    if:
+      historial_crediticio: malo
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: alto
+      recomendacion: revisar_manualmente
+
+  - id: R12
+    if:
+      ingreso_mensual: alto
+      historial_crediticio: bueno
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: bajo
+      recomendacion: aprobar
+
+  - id: R13
+    if:
+      anos_empleo: inestable
+      ratio_deuda_ingreso: alto
+    then:
+      riesgo: muy_alto
+      recomendacion: rechazar
+
+  - id: R14
+    if:
+      anos_empleo: inestable
+      historial_crediticio: regular
+    then:
+      riesgo: alto
+      recomendacion: solicitar_documentos
+
+  - id: R15
+    if:
+      historial_crediticio: malo
+      ingreso_mensual: bajo
+    then:
+      riesgo: muy_alto
+      recomendacion: rechazar
+
+  - id: R16
+    if:
+      historial_crediticio: malo
+      anos_empleo: inestable
+    then:
+      riesgo: muy_alto
+      recomendacion: rechazar
+
+  - id: R17
+    if:
+      ingreso_mensual: bajo
+      anos_empleo: inestable
+      ratio_deuda_ingreso: moderado
+    then:
+      riesgo: alto
+      recomendacion: rechazar
+
+t_norm: product
